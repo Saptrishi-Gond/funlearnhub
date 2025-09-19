@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { useQuery } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
+import { Skeleton } from '@/components/ui/skeleton';
 import { 
   Brain, 
   Search, 
@@ -11,77 +13,32 @@ import {
   Target, 
   ChevronRight,
   Trophy,
-  Star
+  Star,
+  Loader2
 } from 'lucide-react';
+import type { QuizCategory, UserProgress } from '@shared/schema';
 
-const quizCategories = [
-  {
-    id: 'html-basics',
-    title: 'HTML Basics',
-    description: 'Tags, attributes, structure fundamentals',
-    difficulty: 'Beginner',
-    questions: 15,
-    color: 'bg-orange-500',
-    completed: false,
-    bestScore: 0
-  },
-  {
-    id: 'css-basics',
-    title: 'CSS Basics',
-    description: 'Selectors, colors, fonts, styling',
-    difficulty: 'Beginner',
-    questions: 12,
-    color: 'bg-blue-500',
-    completed: true,
-    bestScore: 85
-  },
-  {
-    id: 'javascript-basics',
-    title: 'JavaScript Basics',
-    description: 'Variables, loops, functions',
-    difficulty: 'Beginner',
-    questions: 20,
-    color: 'bg-yellow-500',
-    completed: false,
-    bestScore: 0
-  },
-  {
-    id: 'react-basics',
-    title: 'React Basics',
-    description: 'Components, props, state management',
-    difficulty: 'Intermediate',
-    questions: 18,
-    color: 'bg-cyan-500',
-    completed: false,
-    bestScore: 0
-  },
-  {
-    id: 'python-basics',
-    title: 'Python Basics',
-    description: 'Syntax, data types, control structures',
-    difficulty: 'Beginner',
-    questions: 16,
-    color: 'bg-green-500',
-    completed: true,
-    bestScore: 92
-  },
-  {
-    id: 'web-security',
-    title: 'Web Security',
-    description: 'XSS, CSRF, HTTPS, safe coding practices',
-    difficulty: 'Advanced',
-    questions: 14,
-    color: 'bg-red-500',
-    completed: false,
-    bestScore: 0
-  }
-];
+// Define the user ID for guest users - in a real app this would come from auth
+const GUEST_USER_ID = 'guest';
 
 export default function Quizzes() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedDifficulty, setSelectedDifficulty] = useState('all');
 
-  const filteredCategories = quizCategories.filter(category => {
+  // Fetch quiz categories
+  const { data: categories = [], isLoading: categoriesLoading } = useQuery<QuizCategory[]>({
+    queryKey: ['/api/quiz-categories'],
+  });
+
+  // Fetch user progress
+  const { data: userProgress = [] } = useQuery<UserProgress[]>({
+    queryKey: ['/api/user-progress?userId=' + GUEST_USER_ID],
+  });
+
+  // Create a map for easy progress lookup
+  const progressMap = new Map(userProgress.map(p => [p.categoryId, p]));
+
+  const filteredCategories = categories.filter(category => {
     const matchesSearch = category.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
                          category.description.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesDifficulty = selectedDifficulty === 'all' || category.difficulty.toLowerCase() === selectedDifficulty;
@@ -142,55 +99,84 @@ export default function Quizzes() {
         </motion.div>
 
         {/* Quiz Categories */}
-        <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-        >
-          {filteredCategories.map((category, index) => (
-            <motion.div
-              key={category.id}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1 }}
-            >
-              <Card className="lesson-card cursor-pointer h-full hover:border-primary/50" data-testid={`quiz-card-${category.id}`}>
+        {categoriesLoading ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {Array.from({ length: 6 }).map((_, index) => (
+              <Card key={index} className="h-full">
                 <CardContent className="p-6">
                   <div className="flex items-start justify-between mb-3">
-                    <div className={`w-12 h-12 ${category.color} rounded-lg flex items-center justify-center`}>
-                      <Brain className="w-6 h-6 text-white" />
-                    </div>
-                    <ChevronRight className="w-5 h-5 text-muted-foreground" />
+                    <Skeleton className="w-12 h-12 rounded-lg" />
+                    <Skeleton className="w-5 h-5" />
                   </div>
-                  
-                  <h3 className="font-semibold text-lg mb-2">{category.title}</h3>
-                  <p className="text-sm text-muted-foreground mb-4">{category.description}</p>
-                  
+                  <Skeleton className="h-6 w-3/4 mb-2" />
+                  <Skeleton className="h-4 w-full mb-4" />
                   <div className="space-y-3">
-                    <div className="flex items-center justify-between text-sm">
-                      <Badge className={getDifficultyColor(category.difficulty)}>
-                        {category.difficulty}
-                      </Badge>
-                      <span className="text-muted-foreground">{category.questions} questions</span>
+                    <div className="flex items-center justify-between">
+                      <Skeleton className="h-6 w-20" />
+                      <Skeleton className="h-4 w-16" />
                     </div>
-                    
-                    {category.completed && (
-                      <div className="flex items-center space-x-2">
-                        <Trophy className="w-4 h-4 text-yellow-500" />
-                        <span className="text-sm font-medium">Best Score: {category.bestScore}%</span>
-                      </div>
-                    )}
-                    
-                    <Button className="w-full" data-testid={`start-quiz-${category.id}`}>
-                      {category.completed ? 'Retake Quiz' : 'Start Quiz'}
-                    </Button>
+                    <Skeleton className="h-10 w-full" />
                   </div>
                 </CardContent>
               </Card>
-            </motion.div>
-          ))}
-        </motion.div>
+            ))}
+          </div>
+        ) : (
+          <motion.div
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+          >
+            {filteredCategories.map((category, index) => {
+              const progress = progressMap.get(category.id);
+              const hasAttempted = progress && progress.totalAttempts > 0;
+              
+              return (
+                <motion.div
+                  key={category.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.1 }}
+                >
+                  <Card className="lesson-card cursor-pointer h-full hover:border-primary/50" data-testid={`quiz-card-${category.id}`}>
+                    <CardContent className="p-6">
+                      <div className="flex items-start justify-between mb-3">
+                        <div className={`w-12 h-12 ${category.color} rounded-lg flex items-center justify-center`}>
+                          <Brain className="w-6 h-6 text-white" />
+                        </div>
+                        <ChevronRight className="w-5 h-5 text-muted-foreground" />
+                      </div>
+                      
+                      <h3 className="font-semibold text-lg mb-2">{category.title}</h3>
+                      <p className="text-sm text-muted-foreground mb-4">{category.description}</p>
+                      
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between text-sm">
+                          <Badge className={getDifficultyColor(category.difficulty)}>
+                            {category.difficulty}
+                          </Badge>
+                          <span className="text-muted-foreground">Questions available</span>
+                        </div>
+                        
+                        {hasAttempted && progress && (
+                          <div className="flex items-center space-x-2">
+                            <Trophy className="w-4 h-4 text-yellow-500" />
+                            <span className="text-sm font-medium">Best Score: {progress.bestScore}%</span>
+                          </div>
+                        )}
+                        
+                        <Button className="w-full" data-testid={`start-quiz-${category.id}`}>
+                          {hasAttempted ? 'Retake Quiz' : 'Start Quiz'}
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              );
+            })}
+          </motion.div>
+        )}
 
         {filteredCategories.length === 0 && (
           <div className="text-center py-12" data-testid="no-quizzes-found">
