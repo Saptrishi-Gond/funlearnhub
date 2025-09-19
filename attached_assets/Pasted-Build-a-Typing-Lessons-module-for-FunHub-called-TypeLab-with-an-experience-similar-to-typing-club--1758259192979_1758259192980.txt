@@ -1,0 +1,129 @@
+Build a Typing Lessons module for FunHub called "TypeLab" with an experience similar to typing.club.  
+Important: No server/auth — all user data (progress, best WPM, settings) must be stored locally using LocalStorage or IndexedDB.
+
+CORE GOALS:
+- Teach typing with progressive lessons: Beginner → Intermediate → Advanced → Pro (code snippets).
+- Show a visual keyboard with per-key finger usage hints and animated finger movements (which finger to use for each key).
+- Provide real-time metrics (WPM, raw WPM, accuracy, errors, CPM) and detailed post-lesson analytics.
+- Provide engaging animations, sound toggles, confetti on milestones, and accessible UI.
+
+PAGES & VIEWS:
+1. Typing Home
+   - Level selector (Beginner / Intermediate / Advanced / Pro).
+   - Quick start button, Best WPM, Recent accuracy.
+   - Progress bar showing percent completion for each level.
+   - Buttons: Practice, Timed Test, Lessons, Settings.
+
+2. Lesson Browser
+   - List of lessons grouped by level.
+   - Search/filter by topic (letters, words, sentences, HTML, JS, Python).
+   - Preview of lesson (first line + difficulty).
+
+3. Lesson Player (main interactive view)
+   - Two-column layout:
+     - Left: Typing text area (text to type). Lines wrap and highlight the current character.
+     - Right: Visual keyboard + animated hand overlay (or animated finger indicators).
+   - Below or top: real-time metrics: elapsed time, WPM, accuracy, errors, progress bar.
+   - Controls: Pause, Skip word, Restart, Sound Toggle, Hints toggle.
+   - Option to show keyboard only or show both keyboard + hands.
+   - Show which finger to use for the next character with:
+     - Key pulsing animation on the keyboard.
+     - Corresponding finger on hand animation pulses (index, middle, ring, pinky, thumb).
+   - Adaptive speed: optional “guided pace” where text auto-scrolls and user is encouraged to match.
+
+4. Timer Mode / Practice Mode
+   - Timed test (1, 2, 5 minutes).
+   - Practice mode (no timer, focus on accuracy).
+   - Challenge mode (errors penalized, stats saved to leaderboard locally).
+
+5. Post-Lesson Summary
+   - WPM, raw WPM, accuracy %, total keystrokes, mistakes with per-character heatmap.
+   - Graph of WPM over time (line chart).
+   - Highlight most-mistyped characters and suggested micro-lessons.
+   - Button: Reattempt, Next Lesson, Add to Favorites.
+
+6. Dashboard (Typing)
+   - Best WPM by level, weekly/30-day improvement graphs, streaks.
+   - List of badges earned (e.g., 60 WPM, 1000 correct keystrokes).
+   - Local leaderboard (device only) for timed tests.
+
+UI / ANIMATIONS:
+- Use React + Tailwind CSS. Use Framer Motion for UI animations.
+- Keyboard: SVG or HTML grid representing QWERTY layout (adjustable for AZERTY/Dvorak).
+- Fingers: overlay vector hands (left/right) with each finger as an animatable element.
+- When next char is 'f', pulse the left index-finger element and the 'f' key simultaneously.
+- Smooth highlight transitions for the active character/word.
+- Confetti animation on milestone (first 50 WPM, level complete).
+- Accessibility: high-contrast mode, adjustable font-size, and ARIA labels for screen readers.
+- Mobile: show an adaptive simplified keyboard or hide visual keyboard and show touch hints.
+
+LESSON CONTENT (suggested sample set)
+- Beginner:
+  - Lesson 1: Home row letters (asdf jkl;)
+  - Lesson 2: Top row letters (qwert yuiop)
+  - Lesson 3: Bottom row letters (zxcv m,./)
+  - Lesson 4: Basic words (as, is, at, in, on)
+  - Lesson 5: Simple sentences (short simple sentences)
+- Intermediate:
+  - Short paragraphs, punctuation, capitalization, numbers
+- Advanced:
+  - Long sentences, speed drills, punctuation-heavy text
+- Pro (Code Snippets):
+  - HTML snippet exercises (tags, attributes)
+  - JavaScript snippet exercises (functions, loops)
+  - Python snippet exercises (indentation, control flow)
+  - Challenge: Type a working mini-HTML file or JS function
+- Micro-Lessons:
+  - Focus on frequently mistyped keys
+  - Finger-strength drills
+
+CORE METRICS & CALCULATIONS
+- WPM (words per minute): standard definition = (correct characters / 5) / minutes elapsed.  
+- Raw WPM: (total characters / 5) / minutes (includes errors).  
+- Accuracy % = (correct keystrokes / total keystrokes) * 100.  
+- CPM = correct characters / minutes * 60 (or raw chars/min).
+- Heatmap: frequency of mistakes per character shown as intensity.
+
+LOCAL STORAGE SCHEMA (suggested keys)
+- `funhub_typing_profile` => { bestWPM: { beginner: 45, intermediate: 60, ... }, totalKeystrokes, streak, badges: [...], settings: {...} }
+- `funhub_typing_lessons_progress` => { lessonId: { attempts: 5, bestWPM: 52, accuracy: 96, lastAttempt: '2025-09-19T...' } }
+- `funhub_typing_settings` => { keyboardLayout: 'QWERTY', showHands: true, sound: true, darkMode: true }
+- `funhub_typing_local_leaderboard` => [ { mode:'1min', score:80, date:'...' }, ... ]
+
+ADVANCED FEATURES (Add-ons / Enhancements)
+- Finger-by-finger animation: show which finger to use with live tracing (SVG path that moves).
+- Micro-lessons auto-generated from user mistakes (if user repeatedly mistypes 'e' -> generate short drills).
+- Replay mode: play a visual replay of the typing session showing errors and correction flow.
+- Per-key sound (click/tap) toggleable (light tactile sound).
+- PWA support for offline lessons.
+- Shareable badges/images (export progress screenshot).
+- Multi-layout support: QWERTY/AZERTY/Dvorak and language-specific lessons.
+- API-ready data model (for future server sync if you decide to add auth).
+
+IMPLEMENTATION NOTES (components & behavior)
+- Components:
+  - `TypingHome`, `LessonBrowser`, `LessonPlayer`, `KeyboardSVG`, `HandOverlay`, `MetricsBar`, `PostLessonSummary`, `DashboardTyping`.
+- `LessonPlayer` responsibilities:
+  - Load lesson text and cursor index.
+  - Listen to `keydown` events; ignore modifier-only keys.
+  - On keypress: compare with current char, mark correct/incorrect, update metrics, advance cursor if correct or allow backspace to fix.
+  - Update local progress on lesson complete or after every attempt.
+  - Trigger keyboard + finger animation for next char (use Framer Motion `animate` props).
+- Keyboard + Hands:
+  - Map each character to key element ID and finger ID. Example mapping for letters:
+    - `f` -> leftIndex
+    - `j` -> rightIndex
+    - `a` -> leftPinky
+    - `;` -> rightPinky
+    - numbers -> thumbs or top row mapping.
+  - Create a mapping table for all keys and finger indices.
+- Performance:
+  - Debounce UI-heavy animations if typing speed is high.
+  - Use Canvas or optimized SVG for hand animation if CPU becomes heavy.
+- Accessibility:
+  - Ensure all interactive elements have keyboard focus states and ARIA labels.
+  - Provide an alternative audible hint mode for visually impaired users.
+
+TEST LESSONS (sample)
+- Beginner Lesson 1: `asdf jkl; asdf jkl; asdf jkl;`
+- Pro Code Snippet (JS):
