@@ -1,0 +1,150 @@
+Quizzes (20+ categories to start with):
+
+HTML Basics – tags, attributes, structure.
+
+HTML Advanced – forms, semantic tags, media.
+
+CSS Basics – selectors, colors, fonts.
+
+CSS Layouts – Flexbox, Grid, positioning.
+
+CSS Animations & Transitions.
+
+JavaScript Basics – variables, loops, functions.
+
+JavaScript DOM – event handling, selectors, manipulation.
+
+JavaScript ES6+ – let/const, arrow functions, spread/rest, modules.
+
+JavaScript Async – promises, async/await, fetch API.
+
+React Basics – components, props, state.
+
+React Hooks – useState, useEffect, custom hooks.
+
+React Router & Navigation.
+
+Python Basics – variables, loops, data types.
+
+Python Functions & Modules.
+
+Python Data Structures – lists, dicts, tuples, sets.
+
+Python OOP – classes, objects, inheritance.
+
+Computer Science Basics – binary, algorithms, Big-O.
+
+Git & GitHub – version control, branches, pull requests.
+
+Web Security Basics – XSS, CSRF, HTTPS, safe coding.
+
+General Programming Logic – pseudocode, debugging, problem-solving.
+
+(Optional extra): SQL Basics – queries, SELECT, WHERE, JOIN.
+
+(Optional extra): Data Structures Quiz – stacks, queues, linked lists.
+
+👉 This gives you a strong foundation + advanced quiz library.
+
+Code Challenges
+
+Predict the output (given code snippets).
+
+Debug broken code (HTML/JS).
+
+Fill-in-the-blanks (missing keywords).
+
+Small coding puzzles (reverse a string, factorial, FizzBuzz, etc.).
+
+Typing Lessons
+
+Beginner → Letters & Numbers.
+
+Intermediate → Common words.
+
+Advanced → Full sentences.
+
+Pro → Code snippets (HTML, JS, Python).
+
+Challenge Mode → Timed typing test with leaderboard.
+
+Daily Challenges
+
+One random quiz (from quiz bank).
+
+One typing exercise (rotates daily).
+
+Streak system: 🔥 “You’ve completed 5 days in a row!”.
+
+Achievements / Badges
+
+🏆 Quiz Master – Score 90%+ on 10 quizzes.
+
+⚡ Fast Typer – Type 60 WPM+ in typing lessons.
+
+🎮 Game Champion – Win 10 games in a row.
+
+📚 Daily Learner – Complete 7 daily challenges in a row.
+
+💡 Bug Fixer – Solve 5 code challenges correctly.
+
+Progress Tracker
+
+Graphs showing:
+
+Quiz scores trend.
+
+Typing speed improvement over time.
+
+Game performance highscores.
+
+Show completion % for each category.
+
+🔹 Fun & Games (Expanded)
+Classic Games
+
+🎮 Tic-Tac-Toe
+
+🐍 Snake
+
+🃏 Memory Cards
+
+✊✋✌ Rock Paper Scissors
+
+🎯 Whack-a-Mole
+
+Brain Training
+
+🧩 Sudoku
+
+🔤 Word Scramble
+
+➕ Math Speed Test
+
+🔢 Number Puzzle (15-puzzle sliding game).
+
+🧠 Pattern Memory Game.
+
+Multiplayer (Local, same device)
+
+👥 Two-player Tic Tac Toe.
+
+🏓 Pong.
+
+⚽ Mini Soccer Game.
+
+Gamified Add-ons
+
+Local leaderboards (per device).
+
+Unlockable games after progress.
+
+Confetti & sound effects when user wins.
+
+⚡ With this, FunHub becomes:
+
+A serious learning hub (20+ quizzes + challenges).
+
+A fun arcade hub (10+ games).
+
+A daily motivation app (challenges, streaks, badges).

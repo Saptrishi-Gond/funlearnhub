@@ -1,0 +1,71 @@
+Build a complete interactive website called **FunHub**.
+
+Core Idea:
+A learning + fun platform with quizzes, code challenges, typing lessons, and mini games. All user progress must be stored locally in the browser (LocalStorage or IndexedDB). No authentication or server storage is needed.
+
+Pages & Features:
+1. Home Page:
+   - Animated hero section with FunHub tagline.
+   - Navigation to Quizzes, Games, Typing, Dashboard, About.
+   - Highlight daily challenge.
+   - Fun background animations.
+
+2. Quizzes Page:
+   - At least 20 quiz categories (HTML, CSS, JS, React, Python, Git, SQL, Security, etc.).
+   - Each quiz has 10–20 MCQs with instant feedback.
+   - Show final score + store it locally.
+   - Progress bars showing completion %.
+   - Confetti + sounds on completion.
+
+3. Code Challenges:
+   - Debug/fix broken code, predict outputs, small puzzles.
+   - Local tracking of completed challenges.
+
+4. Typing Lessons:
+   - Levels: Beginner → Pro (letters, words, sentences, code snippets).
+   - Show real-time WPM and accuracy.
+   - Track best scores and progress locally.
+
+5. Games Hub:
+   - Classic: Tic Tac Toe, Snake, Memory, Rock Paper Scissors, Whack-a-Mole.
+   - Brain Training: Sudoku, Word Scramble, Math Speed Test, Number Puzzle, Pattern Memory.
+   - Multiplayer (local): Pong, 2-player Tic Tac Toe, Mini Soccer.
+   - Local leaderboard for high scores.
+
+6. Daily Challenges:
+   - Random quiz or typing task every 24 hours.
+   - Streak system (🔥 streak counter).
+   - Rewards badges.
+
+7. Achievements & Badges:
+   - Quiz Master, Fast Typer, Game Champion, Bug Fixer, Daily Learner.
+   - Show unlocked badges in dashboard.
+
+8. Dashboard:
+   - Display quiz stats, typing charts, game scores, streaks.
+   - Use charts (Chart.js/Recharts).
+   - Clean and fun design.
+
+9. About Page:
+   - Explain FunHub’s mission.
+   - Fun illustrations/icons.
+   - Roadmap for future features.
+
+UI/UX & Tech:
+- React + Tailwind CSS for frontend.
+- Framer Motion for animations.
+- Chart.js/Recharts for graphs.
+- Responsive + mobile-friendly.
+- Dark mode toggle.
+- Confetti animations + sound effects.
+- All data stored locally using LocalStorage/IndexedDB.
+- Offline-ready (PWA).
+
+Extra Enhancements:
+- Search & filter in quizzes/games.
+- Favorites/bookmarks for quick access.
+- Unlockable games/lessons after progress.
+- Mini in-browser code editor.
+- Gamified progress system with XP levels.
+
+Design must be clean, modern, and professional with smooth transitions and interactive UI.
