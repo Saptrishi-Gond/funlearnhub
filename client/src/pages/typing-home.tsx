@@ -14,13 +14,23 @@ import {
   Trophy,
   TrendingUp,
   Award,
-  ChevronRight
+  ChevronRight,
+  Brain,
+  Gamepad2,
+  Keyboard,
+  Calendar,
+  Star,
+  Puzzle,
+  Users,
+  BookOpen,
+  PuzzleIcon,
+  Lightbulb
 } from 'lucide-react';
 import { TypeLabStorage } from '@/lib/storage';
 import { lessonData, getLessonsByLevel } from '@/lib/lesson-data';
 import { useEffect, useState } from 'react';
 
-export default function TypingHome() {
+export default function FunHub() {
   const [userProfile, setUserProfile] = useState(TypeLabStorage.getUserProfile());
   const [recentLessons, setRecentLessons] = useState<any[]>([]);
 
@@ -53,27 +63,54 @@ export default function TypingHome() {
     };
   };
 
-  const quickActions = [
+  const sections = [
     {
-      title: 'Quick Practice',
-      description: '5 minutes',
-      icon: Play,
-      color: 'bg-primary',
-      href: '/lesson/beginner-1'
+      title: 'Quizzes',
+      description: '20+ categories including HTML, CSS, JavaScript, Python',
+      icon: Brain,
+      color: 'bg-purple-600',
+      href: '/quizzes',
+      stats: '15 categories'
     },
     {
-      title: 'Timed Test',
-      description: '1-5 minutes',
-      icon: Clock,
-      color: 'bg-green-600',
-      href: '/timed-test'
+      title: 'Games',
+      description: 'Classic games and brain training puzzles',
+      icon: Gamepad2,
+      color: 'bg-blue-600',
+      href: '/games',
+      stats: '8 games'
     },
     {
-      title: 'Code Practice',
-      description: 'JavaScript, HTML',
+      title: 'Code Challenges',
+      description: 'Debug code, predict output, solve puzzles',
       icon: Code,
+      color: 'bg-green-600',
+      href: '/challenges',
+      stats: '25 challenges'
+    },
+    {
+      title: 'Typing',
+      description: 'Improve your typing speed and accuracy',
+      icon: Keyboard,
       color: 'bg-orange-600',
-      href: '/lesson/pro-1'
+      href: '/typing',
+      stats: 'Pro level'
+    },
+    {
+      title: 'Daily Challenge',
+      description: 'New challenge every day',
+      icon: Calendar,
+      color: 'bg-pink-600',
+      href: '/daily',
+      stats: '🔥 5 day streak'
+    },
+    {
+      title: 'Achievements',
+      description: 'Track your progress and unlock badges',
+      icon: Trophy,
+      color: 'bg-yellow-600',
+      href: '/dashboard',
+      stats: '8/12 badges'
     }
   ];
 
@@ -113,8 +150,8 @@ export default function TypingHome() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
         >
-          <h1 className="text-3xl font-bold text-foreground mb-2">Welcome back to TypeLab!</h1>
-          <p className="text-muted-foreground">Continue your typing journey and improve your skills</p>
+          <h1 className="text-3xl font-bold text-foreground mb-2">Welcome to FunHub!</h1>
+          <p className="text-muted-foreground">Learn, play, and challenge yourself in our interactive learning platform</p>
         </motion.div>
 
         {/* Quick Stats */}
@@ -195,28 +232,30 @@ export default function TypingHome() {
             >
               <Card>
                 <CardHeader>
-                  <CardTitle>Quick Start</CardTitle>
+                  <CardTitle>Explore FunHub</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {quickActions.map((action, index) => {
-                      const Icon = action.icon;
+                    {sections.map((section, index) => {
+                      const Icon = section.icon;
                       return (
-                        <Link key={action.title} href={action.href}>
+                        <Link key={section.title} href={section.href}>
                           <motion.div
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.95 }}
                           >
-                            <Button 
-                              className={`w-full h-auto p-4 ${action.color} text-white hover:opacity-90 group`}
-                              data-testid={`quick-action-${action.title.toLowerCase().replace(' ', '-')}`}
-                            >
-                              <div className="text-center">
-                                <Icon className="w-8 h-8 mb-2 mx-auto group-hover:scale-110 transition-transform" />
-                                <p className="font-medium">{action.title}</p>
-                                <p className="text-xs opacity-90">{action.description}</p>
-                              </div>
-                            </Button>
+                            <Card className="lesson-card cursor-pointer h-full border-2 hover:border-primary/50">
+                              <CardContent className="p-4">
+                                <div className="text-center">
+                                  <div className={`w-16 h-16 ${section.color} rounded-full flex items-center justify-center mx-auto mb-3`}>
+                                    <Icon className="w-8 h-8 text-white" />
+                                  </div>
+                                  <h3 className="font-semibold text-lg mb-2">{section.title}</h3>
+                                  <p className="text-sm text-muted-foreground mb-2">{section.description}</p>
+                                  <Badge variant="outline" className="text-xs">{section.stats}</Badge>
+                                </div>
+                              </CardContent>
+                            </Card>
                           </motion.div>
                         </Link>
                       );
@@ -342,21 +381,41 @@ export default function TypingHome() {
               </Card>
             </motion.div>
 
-            {/* Daily Quote */}
+            {/* Today's Challenge */}
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.4 }}
             >
-              <div className="bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg p-6 text-white" data-testid="daily-quote">
-                <div className="flex items-start space-x-3">
-                  <div className="text-2xl opacity-75">"</div>
-                  <div className="flex-1">
-                    <p className="font-medium mb-2">The expert in anything was once a beginner.</p>
-                    <p className="text-sm opacity-90">— Helen Hayes</p>
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center space-x-2">
+                    <Calendar className="w-5 h-5" />
+                    <span>Today's Challenge</span>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3">
+                    <div className="p-3 bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-950 dark:to-purple-950 rounded-lg border">
+                      <div className="flex items-center space-x-2 mb-2">
+                        <Brain className="w-4 h-4 text-blue-600" />
+                        <span className="font-medium">Daily Quiz</span>
+                      </div>
+                      <p className="text-sm text-muted-foreground">JavaScript ES6+ Features</p>
+                    </div>
+                    <div className="p-3 bg-gradient-to-br from-green-50 to-teal-50 dark:from-green-950 dark:to-teal-950 rounded-lg border">
+                      <div className="flex items-center space-x-2 mb-2">
+                        <Keyboard className="w-4 h-4 text-green-600" />
+                        <span className="font-medium">Typing Challenge</span>
+                      </div>
+                      <p className="text-sm text-muted-foreground">Speed test - 60 WPM goal</p>
+                    </div>
+                    <Button className="w-full" data-testid="button-daily-challenge">
+                      Start Today's Challenge
+                    </Button>
                   </div>
-                </div>
-              </div>
+                </CardContent>
+              </Card>
             </motion.div>
           </div>
         </div>

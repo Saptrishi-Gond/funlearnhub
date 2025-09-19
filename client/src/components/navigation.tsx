@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { useTheme } from '@/components/theme-provider';
-import { Moon, Sun, Keyboard, Home, Book, Clock, TrendingUp, Settings, User } from 'lucide-react';
+import { Moon, Sun, Gamepad2, Home, Brain, Code, Keyboard, Trophy, TrendingUp, Settings, User } from 'lucide-react';
 
 export function Navigation() {
   const [location] = useLocation();
@@ -20,9 +20,9 @@ export function Navigation() {
           <div className="flex items-center space-x-4">
             <Link href="/" className="flex items-center space-x-2">
               <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-                <Keyboard className="text-primary-foreground w-4 h-4" />
+                <Gamepad2 className="text-primary-foreground w-4 h-4" />
               </div>
-              <span className="text-xl font-bold text-foreground">TypeLab</span>
+              <span className="text-xl font-bold text-foreground">FunHub</span>
             </Link>
             <div className="hidden md:flex items-center space-x-6">
               <Link href="/">
@@ -35,14 +35,44 @@ export function Navigation() {
                   Home
                 </Button>
               </Link>
-              <Link href="/lessons">
+              <Link href="/quizzes">
                 <Button 
-                  variant={isActive('/lessons') ? 'default' : 'ghost'} 
+                  variant={isActive('/quizzes') ? 'default' : 'ghost'} 
                   size="sm"
-                  data-testid="nav-lessons"
+                  data-testid="nav-quizzes"
                 >
-                  <Book className="w-4 h-4 mr-2" />
-                  Lessons
+                  <Brain className="w-4 h-4 mr-2" />
+                  Quizzes
+                </Button>
+              </Link>
+              <Link href="/games">
+                <Button 
+                  variant={isActive('/games') ? 'default' : 'ghost'} 
+                  size="sm"
+                  data-testid="nav-games"
+                >
+                  <Gamepad2 className="w-4 h-4 mr-2" />
+                  Games
+                </Button>
+              </Link>
+              <Link href="/challenges">
+                <Button 
+                  variant={isActive('/challenges') ? 'default' : 'ghost'} 
+                  size="sm"
+                  data-testid="nav-challenges"
+                >
+                  <Code className="w-4 h-4 mr-2" />
+                  Challenges
+                </Button>
+              </Link>
+              <Link href="/typing">
+                <Button 
+                  variant={isActive('/typing') ? 'default' : 'ghost'} 
+                  size="sm"
+                  data-testid="nav-typing"
+                >
+                  <Keyboard className="w-4 h-4 mr-2" />
+                  Typing
                 </Button>
               </Link>
               <Link href="/dashboard">
@@ -52,7 +82,7 @@ export function Navigation() {
                   data-testid="nav-dashboard"
                 >
                   <TrendingUp className="w-4 h-4 mr-2" />
-                  Dashboard
+                  Progress
                 </Button>
               </Link>
             </div>
